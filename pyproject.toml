@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "d3bench"
+version = "0.1.0"
+description = "Independent benchmark of DFT-D3 implementations: agreement, time, GPU and host memory, CPU use"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "ase>=3.23", "psutil", "nvidia-ml-py", "matplotlib"]
+
+[project.optional-dependencies]
+torch-dftd = ["torch-dftd"]
+simple-dftd3 = ["dftd3"]
+nvalchemiops = ["nvalchemi-toolkit-ops", "torch-dftd"]
+lasp-d3 = ["cffi"]
+test = ["pytest"]
+
+[project.scripts]
+d3bench = "d3bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+d3bench = ["data/alf/*.cif"]

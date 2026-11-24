@@ -1,0 +1,43 @@
+{
+ "torch-dftd": {
+  "device": "cuda"
+ },
+ "simple-dftd3": {},
+ "simple-dftd3-openmp": {
+  "environment": {
+   "PYTHONPATH": "/path/to/simple-dftd3-openmp/python"
+  }
+ },
+ "dftd3-original": {
+  "command": "/path/to/dftd3-original/bin/dftd3"
+ },
+ "sevenn": {
+  "environment": {
+   "PYTHONPATH": "/path/to/sevenn-with-e3nn-0.5"
+  }
+ },
+ "lasp-d3": {
+  "library_original": "/path/to/lasp-d3/original/libd3.so",
+  "library_extended": "/path/to/lasp-d3/extended/libd3.so"
+ },
+ "lammps": {
+  "environment": {
+   "PYTHONPATH": "/path/to/lammps/python",
+   "LD_LIBRARY_PATH": "/path/to/lammps/lib64"
+  }
+ },
+ "gpumd": {
+  "executable": "/path/to/gpumd/bin/gpumd",
+  "nep": "/path/to/GPUMD/potentials/nep/nep89_20250409/nep89_20250409.txt"
+ },
+ "nvalchemiops": {
+  "environment": {
+   "PYTHONPATH": "/path/to/nvalchemi-toolkit-ops"
+  }
+ },
+ "fourierd3": {
+  "environment": {
+   "PYTHONPATH": "/path/to/FourierD3-torch-and-torch-pme"
+  }
+ }
+}

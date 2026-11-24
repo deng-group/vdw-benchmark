@@ -1,0 +1,23 @@
+{
+ "gpu_node": {
+  "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
+  "cpus_available": 24,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "gpu_driver": "590.48.01"
+ },
+ "cpu_scaling_node": {
+  "cpu_model": "AMD EPYC 9354 32-Core Processor",
+  "cpus_available": 64,
+  "gpu": ""
+ },
+ "cpu_checks_node": {
+  "cpu_model": "AMD EPYC 7742 64-Core Processor",
+  "cpus_available": 128,
+  "gpu": ""
+ },
+ "cpu_threads_node": {
+  "cpu_model": "AMD EPYC 7742 64-Core Processor",
+  "cpus_available": 128,
+  "gpu": ""
+ }
+}
