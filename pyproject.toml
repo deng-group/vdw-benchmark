@@ -25,4 +25,4 @@ d3bench = "d3bench.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-d3bench = ["data/alf/*.cif"]
+d3bench = ["data/alf/*.cif", "data/alf-vasp/*.extxyz"]

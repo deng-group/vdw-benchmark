@@ -10,7 +10,7 @@ from . import implementations, monitor, structures
 from .settings import PRESETS
 
 SCALING_PRESETS = ("zero-vasp", "bj-vasp", "zero-short", "bj-short")
-VASP_PRESETS = ("zero-vasp", "zero-shipped")
+VASP_PRESETS = ("zero-vasp", "zero-shipped", "bj-vasp", "bj-shipped", "bj-short")
 DERIVATIVE_PRESETS = ("zero-vasp", "bj-vasp", "bj-short")
 DERIVATIVE_STRUCTURES = ("alf-rattled", "alf-strained")
 THREAD_STRUCTURE = 4
@@ -129,6 +129,7 @@ def run_batched(out, structure_set, names, presets, config, threads, timeout, lo
         environment["OMP_NUM_THREADS"] = str(threads)
         for preset in presets:
             settings = PRESETS[preset]
+            reference = structures.vasp_set(settings.damping)
             reason = implementations.refusal(implementation, settings)
             group = f"{implementation}__{preset}__vasp-set"
             pending = {}
@@ -148,7 +149,8 @@ def run_batched(out, structure_set, names, presets, config, threads, timeout, lo
                     "atoms": len(atoms),
                     "suite": "vasp",
                     "threads": threads,
-                    "vasp_edisp_eV": atoms.info.get("vasp_edisp_eV"),
+                    "vasp_edisp_eV": reference[structure].info.get("vasp_edisp_eV"),
+                    "vasp_ivdw": int(reference[structure].info.get("vasp_ivdw")),
                 }
                 records[structure] = record
             if reason:

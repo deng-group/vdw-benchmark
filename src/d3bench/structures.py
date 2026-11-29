@@ -48,8 +48,15 @@ def scaling_set(largest=10):
     return structures
 
 
-def vasp_set():
+VASP_REFERENCE_FILES = {
+    "zero": "alf-guests-ivdw11.extxyz",
+    "bj": "alf-guests-ivdw12.extxyz",
+}
+
+
+def vasp_set(damping="zero"):
+    """The VASP set with VASP's Edisp for one damping: IVDW 11 (zero, VASP 6.3.0) or IVDW 12 (BJ, VASP 6.5.1, whose IVDW 11 values match 6.3.0's to every printed digit). The geometries of the two files are the same."""
     structures = {}
-    for atoms in read(ROOT / "alf-vasp" / "alf-guests-ivdw11.extxyz", index=":"):
+    for atoms in read(ROOT / "alf-vasp" / VASP_REFERENCE_FILES[damping], index=":"):
         structures[f"vasp-{atoms.info['name']}"] = atoms
     return structures

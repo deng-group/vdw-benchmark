@@ -94,6 +94,7 @@ def vasp_table(out):
             "atoms": case["atoms"],
             "status": case["status"],
             "vasp_edisp_eV": case.get("vasp_edisp_eV"),
+            "vasp_ivdw": case.get("vasp_ivdw", 11),
         }
         if case["status"] == "ok":
             energy = values(out, case)["energy"]
