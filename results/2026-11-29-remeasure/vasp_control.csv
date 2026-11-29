@@ -1,0 +1,4 @@
+structure,vasp_6_5_1_ivdw11_eV,vasp_6_3_0_ivdw11_eV,difference_meV
+co2_large_100,-5.13764,-5.13764,0.0
+gas_co2,-0.00246,-0.00246,0.0
+host,-4.75523,-4.75523,0.0
