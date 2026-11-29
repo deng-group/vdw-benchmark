@@ -60,6 +60,8 @@ def run(job_path, environment, timeout, gpu_index=0, module="d3bench.worker"):
     baseline = gpu_sample(pynvml, handle, set())[0]
     env = dict(os.environ)
     env.update(environment)
+    package_root = str(Path(__file__).resolve().parent.parent)
+    env["PYTHONPATH"] = os.pathsep.join([package_root] + [part for part in env.get("PYTHONPATH", "").split(os.pathsep) if part])
     started = time.perf_counter()
     process = subprocess.Popen([sys.executable, "-m", module, str(job_path)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     root = psutil.Process(process.pid)

@@ -39,5 +39,10 @@
   "environment": {
    "PYTHONPATH": "/path/to/FourierD3-torch-and-torch-pme"
   }
+ },
+ "lammps-mpi": {
+  "executable": "/path/to/lammps-mpi/bin/lmp_mpi",
+  "ranks": 64,
+  "environment_script": "/path/to/oneapi/setvars.sh"
  }
 }

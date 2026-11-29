@@ -12,6 +12,7 @@ REGISTRY = {
     "lasp-d3": ("lasp_d3", {"variant": "original"}),
     "lasp-d3-extended": ("lasp_d3", {"variant": "extended"}),
     "lammps": ("lammps", {}),
+    "lammps-mpi": ("lammps_mpi", {}, "lammps-mpi"),
     "gpumd": ("gpumd", {}),
     "nvalchemiops": ("nvalchemiops", {}),
     "fourierd3": ("fourierd3", {}),

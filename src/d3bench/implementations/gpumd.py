@@ -1,4 +1,5 @@
-"""GPUMD's dftd3 keyword (Ying and Fan, 2023), CUDA, single precision, BJ damping only. GPUMD applies D3 only on top of a NEP potential, so each evaluation runs the gpumd program twice on the structure, with and without dftd3, under a NEP model covering the elements (the NEP89 foundation model shipped with GPUMD), and D3 is the difference. Each call therefore includes two program start-ups. Cutoffs are in Angstrom and must be given. Needs "executable" and "nep" in the config."""
+"""GPUMD's dftd3 keyword (Ying and Fan, 2023), CUDA, single precision, BJ damping only. GPUMD applies D3 only on top of a NEP potential, so each evaluation runs the gpumd program twice on the structure, with and without dftd3, under a NEP model covering the elements (the NEP89 foundation model shipped with GPUMD), and D3 is the difference. Each call includes two program start-ups, so its time is taken from GPUMD's own timer of the one-step run ("Time used for this run", which covers the step and excludes start-up and file reading): the run with dftd3 minus the run without, reported as the calculator's timed_seconds. Cutoffs are in Angstrom and must be given. Needs "executable" and "nep" in the config."""
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -10,6 +11,7 @@ from ase.io import read, write
 from ..config import required
 
 MAX_NEIGHBOURS = 10000
+RUN_TIME = re.compile(r"Time used for this run = (\S+) second")
 
 INFO = {
     "name": "GPUMD dftd3",
@@ -56,7 +58,8 @@ class GpumdD3(Calculator):
         energy = float(frame.get_potential_energy())
         forces = np.array(frame.get_forces())
         virial = np.array(frame.arrays["virial"]).sum(axis=0).reshape(3, 3)
-        return energy, forces, virial
+        seconds = float(RUN_TIME.findall(completed.stdout)[-1])
+        return energy, forces, virial, seconds
 
     def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)
@@ -68,6 +71,7 @@ class GpumdD3(Calculator):
         energy = with_d3[0] - without_d3[0]
         forces = with_d3[1] - without_d3[1]
         tensor = -(with_d3[2] - without_d3[2]) / self.atoms.get_volume()
+        self.timed_seconds = max(with_d3[3] - without_d3[3], 0.0)
         self.results["energy"] = energy
         self.results["free_energy"] = energy
         self.results["forces"] = forces
@@ -77,4 +81,4 @@ class GpumdD3(Calculator):
 def calculator(settings, options):
     executable = required(options, "executable", "gpumd")
     nep = required(options, "nep", "gpumd")
-    return GpumdD3(executable, nep, settings), ["each call runs gpumd twice (NEP with and without dftd3); time includes both program start-ups"]
+    return GpumdD3(executable, nep, settings), ["each call runs gpumd twice (NEP with and without dftd3); the time is GPUMD's one-step run time with dftd3 minus without"]

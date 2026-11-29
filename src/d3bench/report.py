@@ -135,6 +135,10 @@ def scaling_table(out, suite="scaling"):
         }
         if case["status"] == "ok":
             row["median_call_seconds"] = float(np.median(case["call_seconds"]))
+            row["min_call_seconds"] = float(np.min(case["call_seconds"]))
+            row["max_call_seconds"] = float(np.max(case["call_seconds"]))
+            row["calls"] = len(case["call_seconds"])
+            row["median_wall_call_seconds"] = float(np.median(case.get("wall_call_seconds", case["call_seconds"])))
             row["setup_seconds"] = case["setup_seconds"]
             row["first_call_seconds"] = case["first_call_seconds"]
         for key in ("peak_gpu_memory_attributed_GiB", "peak_gpu_memory_device_GiB", "peak_host_memory_GiB", "mean_busy_cores", "mean_gpu_utilisation_percent", "wall_seconds"):
