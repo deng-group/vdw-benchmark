@@ -78,7 +78,7 @@ class LammpsMpiD3(Calculator):
                 "run 1",
             ]
             (folder / "in.d3").write_text("\n".join(lines) + "\n")
-            command = f"source {self.environment_script} > /dev/null; mpirun -n {self.ranks} {self.executable} -in in.d3 -log none"
+            command = f"source {self.environment_script} > /dev/null; export OMP_NUM_THREADS=1; mpirun -n {self.ranks} {self.executable} -in in.d3 -log none"
             completed = subprocess.run(["bash", "-c", command], cwd=folder, capture_output=True, text=True, stdin=subprocess.DEVNULL)
             if completed.returncode != 0:
                 raise RuntimeError(f"lmp failed: {completed.stdout[-2000:]} {completed.stderr[-2000:]}")
