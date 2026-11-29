@@ -1,4 +1,4 @@
-"""GPUMD's dftd3 keyword (Ying and Fan, 2023), CUDA, single precision, BJ damping only. GPUMD applies D3 only on top of a NEP potential, so each evaluation runs the gpumd program twice on the structure, with and without dftd3, under a NEP model covering the elements (the NEP89 foundation model shipped with GPUMD), and D3 is the difference. Each call includes two program start-ups, so its time is taken from GPUMD's own timer of the one-step run ("Time used for this run", which covers the step and excludes start-up and file reading): the run with dftd3 minus the run without, reported as the calculator's timed_seconds. Cutoffs are in Angstrom and must be given. Needs "executable" and "nep" in the config."""
+"""GPUMD's dftd3 keyword (Ying and Fan, 2023), CUDA, single precision, BJ damping only. GPUMD applies D3 only on top of a NEP potential, so each evaluation runs the gpumd program twice on the structure, with and without dftd3, under a NEP model covering the elements (the NEP89 foundation model shipped with GPUMD), and D3 is the difference. Each call includes two program start-ups, so its time is taken from GPUMD's own timer ("Time used for this run", which excludes start-up and file reading) of a run of TIMED_STEPS steps at zero time step with one dump at the last step: the run with dftd3 minus the run without, divided by TIMED_STEPS, reported as the calculator's timed_seconds. Averaging over the steps keeps the dump's file-writing noise, which a one-step run carries whole, below the D3 time. Cutoffs are in Angstrom and must be given. Needs "executable" and "nep" in the config."""
 import re
 import subprocess
 import tempfile
@@ -11,6 +11,7 @@ from ase.io import read, write
 from ..config import required
 
 MAX_NEIGHBOURS = 10000
+TIMED_STEPS = 10
 RUN_TIME = re.compile(r"Time used for this run = (\S+) second")
 
 INFO = {
@@ -49,7 +50,7 @@ class GpumdD3(Calculator):
             lines = [f"potential {self.nep}"]
             if with_d3:
                 lines.append(f"dftd3 {self.settings.functional} {self.settings.pair_cutoff} {self.settings.cn_cutoff}")
-            lines += ["velocity 1", "ensemble nve", "time_step 0", "dump_xyz 1 dump.xyz precision double potential force virial", "run 1"]
+            lines += ["velocity 1", "ensemble nve", "time_step 0", f"dump_xyz {TIMED_STEPS} dump.xyz precision double potential force virial", f"run {TIMED_STEPS}"]
             (folder / "run.in").write_text("\n".join(lines) + "\n")
             completed = subprocess.run([self.executable], cwd=folder, capture_output=True, text=True)
             if completed.returncode != 0:
@@ -71,7 +72,7 @@ class GpumdD3(Calculator):
         energy = with_d3[0] - without_d3[0]
         forces = with_d3[1] - without_d3[1]
         tensor = -(with_d3[2] - without_d3[2]) / self.atoms.get_volume()
-        self.timed_seconds = max(with_d3[3] - without_d3[3], 0.0)
+        self.timed_seconds = max(with_d3[3] - without_d3[3], 0.0) / TIMED_STEPS
         self.results["energy"] = energy
         self.results["free_energy"] = energy
         self.results["forces"] = forces
@@ -81,4 +82,4 @@ class GpumdD3(Calculator):
 def calculator(settings, options):
     executable = required(options, "executable", "gpumd")
     nep = required(options, "nep", "gpumd")
-    return GpumdD3(executable, nep, settings), ["each call runs gpumd twice (NEP with and without dftd3); the time is GPUMD's one-step run time with dftd3 minus without"]
+    return GpumdD3(executable, nep, settings), ["each call runs gpumd twice (NEP with and without dftd3); the time is GPUMD's run time with dftd3 minus without, per step of a 10-step run"]
