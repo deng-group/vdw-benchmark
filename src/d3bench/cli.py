@@ -4,12 +4,13 @@
     d3bench run SUITE --out DIR          run the accuracy, vasp or scaling suite (resumes: finished cases are kept)
     d3bench convergence --out DIR        truncation error of the pair sum against the Ewald sum (simple-dftd3) on the empty ALF cell
     d3bench report DIR                   accuracy.csv, scaling.csv and figures from a results folder
+    d3bench figures DIR                  one dot per method: speed, reach, GPU and host memory as SVG, a table per preset and summary.json
 """
 import argparse
 import json
 
 from . import config as configuration
-from . import implementations, report, suite
+from . import figures, implementations, report, suite
 from .settings import PRESETS
 
 
@@ -50,6 +51,11 @@ def main(argv=None):
     converger.add_argument("--out", required=True)
     reporter = commands.add_parser("report")
     reporter.add_argument("out")
+    drawer = commands.add_parser("figures")
+    drawer.add_argument("results")
+    drawer.add_argument("--presets", default="zero-vasp,bj-short")
+    drawer.add_argument("--emphasis", default="", help="comma-separated implementations drawn in brick red")
+    drawer.add_argument("--png", type=int, default=None, metavar="DPI", help="also write PNGs at this resolution (needs cairosvg and Pillow)")
     arguments = parser.parse_args(argv)
     if arguments.command == "list":
         command_list(arguments)
@@ -63,6 +69,12 @@ def main(argv=None):
         table = pd.DataFrame(convergence.table(structures.base("alf")))
         table.to_csv(Path(arguments.out) / "convergence.csv", index=False)
         print(table.to_string())
+    elif arguments.command == "figures":
+        emphasis = []
+        if arguments.emphasis:
+            emphasis = arguments.emphasis.split(",")
+        drawn = figures.write(arguments.results, arguments.presets.split(","), emphasis, arguments.png)
+        print(json.dumps(drawn, indent=1))
     else:
         accuracy, scaling = report.write(arguments.out)
         print(f"accuracy rows {len(accuracy)}, scaling rows {len(scaling)}")

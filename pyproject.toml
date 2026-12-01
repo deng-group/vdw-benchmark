@@ -18,6 +18,9 @@ nvalchemiops = ["nvalchemi-toolkit-ops", "torch-dftd"]
 lasp-d3 = ["cffi"]
 test = ["pytest"]
 
+[project.urls]
+Repository = "https://github.com/deng-group/vdw-benchmark"
+
 [project.scripts]
 d3bench = "d3bench.cli:main"
 

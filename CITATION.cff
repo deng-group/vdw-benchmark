@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or d3bench, please cite it as below."
+title: "vdw-benchmark: an independent benchmark of DFT-D3 implementations"
+type: software
+authors:
+  - name: "DENG Group, National University of Singapore"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/deng-group/vdw-benchmark"
+keywords:
+  - DFT-D3
+  - dispersion correction
+  - benchmark
+  - GPU
+  - machine-learning interatomic potentials

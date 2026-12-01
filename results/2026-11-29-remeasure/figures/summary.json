@@ -1,0 +1,91 @@
+{
+ "zero-vasp": {
+  "speed": {
+   "drawn": 8,
+   "front": [
+    "dftd3-original",
+    "lammps-mpi",
+    "lasp-d3-extended",
+    "sevenn"
+   ],
+   "fastest": "sevenn",
+   "fastest_s": 0.0424188394099473,
+   "not_drawn": [
+    "simple-dftd3-ewald (timed out at 2,808)",
+    "torch-dftd (out of memory at 832)",
+    "torch-dftd-float32 (out of memory at 832)"
+   ]
+  },
+  "reach": {
+   "drawn": 11,
+   "complete": [
+    "lasp-d3",
+    "lasp-d3-extended",
+    "lammps-mpi",
+    "simple-dftd3-openmp"
+   ],
+   "top": "sevenn",
+   "top_atoms_per_s": 34477.82117287549,
+   "top_atoms": 22464,
+   "not_drawn": []
+  },
+  "memory-gpu": {
+   "drawn": 5,
+   "lightest": "lasp-d3",
+   "lightest_GiB": 0.552734375,
+   "lightest_atoms": 104000,
+   "not_drawn": []
+  },
+  "memory-cpu": {
+   "drawn": 6,
+   "lightest": "lammps",
+   "lightest_GiB": 3.1734161376953125,
+   "lightest_atoms": 35672,
+   "not_drawn": []
+  }
+ },
+ "bj-short": {
+  "speed": {
+   "drawn": 14,
+   "front": [
+    "torch-dftd",
+    "lammps-mpi",
+    "gpumd",
+    "nvalchemiops"
+   ],
+   "fastest": "nvalchemiops",
+   "fastest_s": 0.0049039851874113,
+   "not_drawn": []
+  },
+  "reach": {
+   "drawn": 14,
+   "complete": [
+    "gpumd",
+    "lasp-d3",
+    "lasp-d3-extended",
+    "lammps-mpi",
+    "fourierd3",
+    "lammps",
+    "simple-dftd3-openmp"
+   ],
+   "top": "gpumd",
+   "top_atoms_per_s": 11869571.668245472,
+   "top_atoms": 104000,
+   "not_drawn": []
+  },
+  "memory-gpu": {
+   "drawn": 8,
+   "lightest": "lasp-d3",
+   "lightest_GiB": 0.552734375,
+   "lightest_atoms": 104000,
+   "not_drawn": []
+  },
+  "memory-cpu": {
+   "drawn": 6,
+   "lightest": "lammps",
+   "lightest_GiB": 0.4553985595703125,
+   "lightest_atoms": 104000,
+   "not_drawn": []
+  }
+ }
+}

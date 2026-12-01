@@ -1,0 +1,13 @@
+{
+  "name": "deng-group-vdw",
+  "owner": {
+    "name": "DENG Group"
+  },
+  "plugins": [
+    {
+      "name": "vdw-benchmark",
+      "source": "./",
+      "description": "An independent benchmark of DFT-D3 implementations, with the vdw-benchmark skill."
+    }
+  ]
+}

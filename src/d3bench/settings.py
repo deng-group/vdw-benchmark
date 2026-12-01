@@ -1,6 +1,6 @@
 """A D3 setting is the physics every implementation is asked to reproduce: damping function, functional parameters, the pair cutoff, the coordination-number cutoff and whether the three-body (Axilrod-Teller-Muto) term is on. Cutoffs are in Angstrom; None means "the implementation's shipped default", which is how most users meet each code.
 
-The matched presets use the cutoffs VASP 6.3.0 prints for IVDW 11 (zero damping) and IVDW 12 (BJ damping): VDW_RADIUS = 50.2022 A (95 Bohr) for pairs and VDW_CNRADIUS = 21.1671 A (40 Bohr) for coordination numbers, without the three-body term. The short presets use 12 A and 6 A, the cutoffs GPUMD documents for NEP-D3 and the kind of truncation MLIP users choose for speed; they measure how much a short cutoff costs in accuracy and buys in time.
+The matched presets use VASP's cutoffs for IVDW 11 (zero damping) and IVDW 12 (BJ damping), without the three-body term: 95 Bohr (50.2718 A) for pairs and 40 Bohr (21.1671 A) for coordination numbers. VASP prints VDW_RADIUS = 50.2022 A, 0.07 A shorter than 95 Bohr; on ALF that difference is worth about 0.005 meV per cell. The short presets use 12 A and 6 A, the cutoffs GPUMD documents for NEP-D3 and the kind of truncation MLIP users choose for speed; they measure how much a short cutoff costs in accuracy and buys in time.
 """
 from dataclasses import asdict, dataclass
 

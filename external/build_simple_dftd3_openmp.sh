@@ -1,6 +1,6 @@
 #!/bin/bash
 # simple-dftd3 with OpenMP (the PyPI wheel of dftd3 1.7.0 is serial), with its Python package rebuilt against the OpenMP library through CFFI. Usage: build_simple_dftd3_openmp.sh SOURCE_DIR PREFIX SITE_PACKAGES_DFTD3
-# SOURCE_DIR is a checkout of github.com/dftd3/simple-dftd3 at v1.7.0; SITE_PACKAGES_DFTD3 is the installed dftd3 Python package (its pure-Python files are reused). The result is PREFIX/python, to be put on PYTHONPATH.
+# SOURCE_DIR is a checkout of github.com/dftd3/simple-dftd3 at v1.7.0 (84cb7cd); SITE_PACKAGES_DFTD3 is the installed dftd3 Python package (its pure-Python files are reused). The result is PREFIX/python, to be put on PYTHONPATH.
 set -euo pipefail
 src=$1; prefix=$2; package=$3
 cmake -S "$src" -B "$prefix/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DSDFTD3_WITH_OpenMP=ON -DSDFTD3_WITH_API=ON -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_Fortran_COMPILER=gfortran

@@ -1,0 +1,12 @@
+{
+ "archive": "d3bench-raw-2026-11-29.tar.gz",
+ "bytes": 274504687,
+ "sha256": "e633e38a9a5d6108a467145a93ceefee5934851377dab9a0af8a532e7dc68873",
+ "files": 11500,
+ "contents": {
+  "run2": "the 2026-11-29 remeasure: scaling, threads and lammps-mpi cases, and the BJ VASP-set cases (gpu-vasp-bj2, lmpmpi-vasp-bj2), one JSON record and one values file per case",
+  "final": "the 2026-11-24 cases the accuracy, VASP, derivative, convergence and thread tables are built from, symlinks resolved",
+  "vasp-bj": "VASP 6.5.1 single points: IVDW 12 on the 50 structures and three IVDW 11 controls (INCAR, POSCAR, OUTCAR)"
+ },
+ "availability": "held by the authors; ask for it by sha256"
+}

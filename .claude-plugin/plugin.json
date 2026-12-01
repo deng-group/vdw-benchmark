@@ -1,0 +1,10 @@
+{
+  "name": "vdw-benchmark",
+  "version": "0.1.0",
+  "description": "An independent benchmark of DFT-D3 implementations, with the vdw-benchmark skill: which D3 code to use, how to run d3bench and how to add a code.",
+  "author": {
+    "name": "DENG Group"
+  },
+  "repository": "https://github.com/deng-group/vdw-benchmark",
+  "license": "MIT"
+}
