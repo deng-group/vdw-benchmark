@@ -4,10 +4,10 @@ vdw-benchmark compares 11 DFT-D3 dispersion codes (14 builds) under identical co
 
 ## Choose a code with your coding agent
 
-Paste this prompt into your coding agent (Claude Code, Codex or another). It reads this repository's skill, asks what you care about (GPU or CPU, system size, agreement with VASP, stress, damping, the program you run), and names the code to use with the measurements behind the choice.
+Paste this prompt into your coding agent (Claude Code, Codex or another). It reads the `vdw-benchmark` skill in deng-group/agent-skills, asks what you care about (GPU or CPU, system size, agreement with VASP, stress, damping, the program you run), and names the code to use with the measurements behind the choice.
 
 ```text
-Read the skill at https://github.com/deng-group/vdw-benchmark/blob/main/skills/vdw-benchmark/SKILL.md (clone https://github.com/deng-group/vdw-benchmark for the results it draws on) and follow it to choose a DFT-D3 dispersion code for my simulations. Ask me what I care about before you recommend one.
+Read the skill at https://github.com/deng-group/agent-skills/blob/main/skills/vdw-benchmark/SKILL.md (clone https://github.com/deng-group/vdw-benchmark for the results it draws on) and follow it to choose a DFT-D3 dispersion code for my simulations. Ask me what I care about before you recommend one.
 ```
 
 ## Speed against accuracy

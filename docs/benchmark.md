@@ -243,14 +243,12 @@ The config is read from `$D3BENCH_CONFIG`, then `./d3bench.json`, then `~/.confi
 
 ## For coding agents
 
-The skill `vdw-benchmark` (`../skills/vdw-benchmark/SKILL.md`) teaches an agent to choose a D3 code from these results, run the benchmark on its own structures, add a code, and avoid the problems above. In Claude Code:
+The skill `vdw-benchmark` teaches an agent to choose a D3 code from these results, run the benchmark on its own structures, add a code, and avoid the problems above. It lives in https://github.com/deng-group/agent-skills (`skills/vdw-benchmark/SKILL.md`). Install it with that repository's `install.sh`, or in Claude Code:
 
 ```text
-/plugin marketplace add deng-group/vdw-benchmark
-/plugin install vdw-benchmark@deng-group-vdw
+/plugin marketplace add deng-group/agent-skills
+/plugin install agent-skills@deng-group
 ```
-
-Other agents: `scripts/install_skill.sh [SKILLS_DIR]` links the skill into `~/.claude/skills` and `~/.codex/skills`, or into the folder given.
 
 ## Raw records
 
